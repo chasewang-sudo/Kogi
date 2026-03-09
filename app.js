@@ -27,7 +27,7 @@ const onboardingSteps = [
     id: "place",
     title: "如果今天要选一个地方，作为你重新连接世界的起点，它会是什么？",
     description:
-      "高基人会和巨石、树、水、洞穴建立关系。你的“圣地”不必宏大，只要真实。",
+      "高基人会和树、水、石头、洞穴建立关系。你的“圣地”不必宏大，只要你愿意反复回去。",
     choices: [
       {
         title: "一棵树",
@@ -51,7 +51,7 @@ const onboardingSteps = [
     id: "intention",
     title: "你更希望自己先恢复什么？",
     description:
-      "Kogi 不是提供标准答案，而是帮助你重建感知、节律和关系。",
+      "Kogi 不是提供标准答案，而是帮助你重建感知、节律和地点关系。",
     choices: [
       {
         title: "放下负荷",
@@ -133,18 +133,18 @@ function buildProfile() {
   const intention = state.answers.intention;
 
   const disconnectText =
-    disconnect?.custom || disconnect?.choice?.body || "我想重新找回自己的感受。";
+    disconnect?.custom || disconnect?.choice?.body || "我想重新找回自己与周围世界的联系。";
   const placeText =
-    place?.custom || `从${place?.choice?.title || "一个固定地点"}开始，慢慢建立关系。`;
+    place?.custom || `从${place?.choice?.title || "一个固定地点"}开始，慢慢和它建立关系。`;
   const intentionText =
-    intention?.custom || intention?.choice?.body || "先恢复一点稳定和感知力。";
+    intention?.custom || intention?.choice?.body || "先恢复一点稳定、节律和感知力。";
 
   return {
     disconnect: disconnectText,
     place: placeText,
     intention: intentionText,
     ritual:
-      "接下来 7 天，每天去同一个地方待 3 分钟。先不求得到答案，只练习把注意力放回那个地方。",
+      "接下来 7 天，每天回到同一个地方待 3 分钟。先不求得到答案，只练习观察它、感受身体，并把注意力放回这段关系里。",
   };
 }
 
@@ -199,18 +199,18 @@ function createAssistantReply(input) {
   const profile = buildProfile();
 
   if (lowerInput.includes("静坐") || lowerInput.includes("3分钟")) {
-    return `可以。现在别急着解决任何问题。\n\n第 1 分钟：看着你选定的地方，或者在脑海里想起它。只问一句，“这里现在是什么状态？”\n第 2 分钟：把注意力放回身体，看看肩膀、喉咙、胸口有没有哪里在用力。\n第 3 分钟：心里说一句，“我先把今天没放下的东西，交给这个地方保管一会儿。”\n\n结束后，你只要告诉我：你先注意到了什么。`;
+    return `可以。现在先不要解释自己，也不要急着解决问题。\n\n第 1 分钟：看着你选定的地方，或者在脑海里想起它。只问一句，“它现在是什么状态？”\n第 2 分钟：把注意力放回身体，看看肩膀、喉咙、胸口、腹部有没有哪里在用力。\n第 3 分钟：心里说一句，“我先把今天最重的那部分，交给这个地方替我保管一会儿。”\n\n结束后，不要总结，只告诉我：你先注意到了什么。`;
   }
 
   if (lowerInput.includes("情绪") || lowerInput.includes("难受") || lowerInput.includes("烦")) {
-    return `先不分析原因。Kogi 的方式会先处理“承载”。\n\n你可以试着把现在最重的那个感受说成一句很具体的话，比如“胸口像压着石头”或者“脑子里一直在响”。\n然后想起你的起点：${profile.place}\n\n如果你愿意，接下来只做一件事：把这句话交给那个地方，不要立刻把它解决。`;
+    return `先不分析原因。Kogi 的方式会先处理“承载”和“关系”。\n\n你可以试着把现在最重的那个感受说成一句很具体的话，比如“胸口像压着石头”或者“脑子里一直在响”。\n然后回到你的起点：${profile.place}\n\n如果你愿意，接下来只做一件事：把这句话交给那个地方，不要立刻把它解决，先看看它接住了你什么。`;
   }
 
   if (lowerInput.includes("为什么") || lowerInput.includes("建议")) {
-    return `我可以给建议，但在 Kogi 这套关系里，建议不是第一步。\n\n第一步是确认：你和什么失去连接了。刚才你的起点是“${profile.place}”。也许今天不需要更复杂的解释，你需要的是重新靠近一个具体地方，然后观察自己会不会安静一点。\n\n如果你愿意，我可以继续陪你把这个过程拆成一个今晚就能做的 5 分钟练习。`;
+    return `我可以给建议，但在 Kogi 这套关系里，建议不是第一步。\n\n第一步是确认：你和什么失去连接了。刚才你的起点是“${profile.place}”。也许今天不需要更复杂的解释，你需要的是重新靠近一个具体地方，然后观察身体、环境和呼吸有没有一点变化。\n\n如果你愿意，我可以继续陪你把这个过程拆成一个今晚就能做的 5 分钟练习。`;
   }
 
-  return `我听见了。\n\n按你刚才的进入画像，你现在更需要的是“${profile.intention}”。Kogi 的方式通常不会马上追问“为什么会这样”，而是先问：“此刻什么还能接住你？”\n\n你可以从“${profile.place}”开始。也可以继续跟我说：现在你身体里最明显的一个感觉是什么？`;
+  return `我听见了。\n\n按你刚才的进入画像，你现在更需要的是“${profile.intention}”。Kogi 的方式通常不会马上追问“为什么会这样”，而是先问：“此刻什么还能接住你？”\n\n你可以从“${profile.place}”开始。也可以继续跟我说：现在你身体里最明显的一个感觉是什么，周围又有什么声音、风、光线或气味？`;
 }
 
 nextButton.addEventListener("click", () => {
@@ -244,11 +244,11 @@ enterChatButton.addEventListener("click", () => {
     const profile = buildProfile();
     pushMessage(
       "assistant",
-      `欢迎进来。\n\n你给自己的起点是：${profile.place}\n你想先恢复的是：${profile.intention}\n\n这里不急着替你下结论。先把注意力带回自己，带回环境，带回你和世界之间那条还没断掉的线。`
+      `欢迎进来。\n\n你给自己的起点是：${profile.place}\n你想先恢复的是：${profile.intention}\n\n这里不急着替你下结论。先把注意力带回身体，带回环境，带回你和一个具体地点之间那条还没断掉的线。`
     );
     pushMessage(
       "assistant",
-      "你可以从这几个入口开始：\n1. 说说你现在最明显的感受\n2. 让我带你做一个 3 分钟静坐\n3. 选一个地方，开始今天的“圣地练习”"
+      "你可以从这几个入口开始：\n1. 说说你现在身体里最明显的感觉\n2. 让我带你做一个 3 分钟地点练习\n3. 选一个地方，开始今天的“圣地练习”"
     );
   }
 });
