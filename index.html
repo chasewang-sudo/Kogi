@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kogi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="prototype-scene">
+      <section class="scene-copy">
+        <p class="scene-label">Kogi</p>
+        <h1>找到平静。</h1>
+        <p class="scene-description">
+          通过提问、感知和地点关系，让注意力慢慢回到自己与周围世界。
+        </p>
+      </section>
+
+      <section class="iphone-frame" aria-label="Kogi app">
+        <div class="iphone-shadow"></div>
+        <div class="iphone-body">
+          <div class="iphone-camera"></div>
+          <div class="iphone-screen">
+            <div class="status-bar">
+              <span class="status-time">9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <span>5G</span>
+                <span class="battery-pill"><i></i></span>
+              </div>
+            </div>
+
+            <div class="app-shell">
+              <header class="app-header">
+                <div>
+                  <p class="eyebrow">Kogi</p>
+                  <h2>回到安静里</h2>
+                </div>
+                <div class="header-orb"></div>
+              </header>
+
+              <section class="hero-panel">
+                <div class="hero-copy">
+                  <h1>让自己慢下来，再听见世界。</h1>
+                  <p class="intro">
+                    先回答几个问题，找到此刻最适合你的进入方式。
+                  </p>
+                </div>
+
+                <div class="quote-card">
+                  <p class="quote-label">进入前的提醒</p>
+                  <p class="quote-body">
+                    人不是自然的消费者，而是守护者。你面对的也不是一堆物体，而是一段段可以被经营的关系。
+                  </p>
+                </div>
+              </section>
+
+              <main class="experience-panel">
+                <section id="onboarding-view" class="view active">
+                  <div class="panel-head">
+                    <p class="step-tag" id="step-tag">01 / 03</p>
+                    <h2 id="question-title">最近，什么最让你感觉自己和世界失去连接？</h2>
+                    <p id="question-description" class="panel-description">
+                      Kogi 文化认为现代人的问题不是不知道，而是遗忘。先说出你现在最明显的断裂感。
+                    </p>
+                  </div>
+
+                  <div id="choices" class="choices"></div>
+
+                  <div class="freeform">
+                    <label for="reflection-input">如果这些都不准确，你也可以自己写一句。</label>
+                    <textarea
+                      id="reflection-input"
+                      rows="3"
+                      placeholder="例如：我总在忙，但不知道自己在忙什么。"
+                    ></textarea>
+                  </div>
+
+                  <div class="actions">
+                    <button id="next-button" class="primary-button">继续</button>
+                  </div>
+                </section>
+
+                <section id="summary-view" class="view">
+                  <div class="panel-head">
+                    <p class="step-tag">你的地图</p>
+                    <h2>你现在需要的，不是更多信息，而是重新安静下来。</h2>
+                    <p class="panel-description">
+                      这不是人格测试，而是一份开始练习感知的地图。
+                    </p>
+                  </div>
+
+                  <div id="profile-card" class="profile-card"></div>
+
+                  <div class="actions">
+                    <button id="enter-chat-button" class="primary-button">开始</button>
+                  </div>
+                </section>
+
+                <section id="chat-view" class="view">
+                  <div class="chat-layout">
+                    <aside class="chat-sidebar">
+                      <p class="sidebar-label">你的起点</p>
+                      <div id="sidebar-profile" class="sidebar-card"></div>
+                      <div class="sidebar-card soft">
+                        <p class="sidebar-title">Kogi 模式</p>
+                        <ul class="sidebar-list">
+                          <li>少给答案，多给留白</li>
+                          <li>把注意力带回身体和环境</li>
+                          <li>帮你和一个地点建立关系</li>
+                        </ul>
+                      </div>
+                    </aside>
+
+                    <section class="chat-panel">
+                      <div id="messages" class="messages"></div>
+
+                      <form id="chat-form" class="chat-form">
+                        <div class="composer-row">
+                          <textarea
+                            id="chat-input"
+                            rows="2"
+                            placeholder="写下你现在的状态。也可以说：带我做一个3分钟的静坐。"
+                          ></textarea>
+                          <button type="submit" class="primary-button send-button">发送</button>
+                        </div>
+                      </form>
+                    </section>
+                  </div>
+                </section>
+              </main>
+            </div>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
