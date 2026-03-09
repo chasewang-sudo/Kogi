@@ -4,8 +4,11 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "Kogi/**"
-      - ".github/workflows/deploy-kogi-pages.yml"
+      - "index.html"
+      - "styles.css"
+      - "app.js"
+      - "knowledge-base/**"
+      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
